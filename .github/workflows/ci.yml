@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - name: Install the packed package in an empty project
+        run: |
+          npm pack --pack-destination "$RUNNER_TEMP"
+          mkdir "$RUNNER_TEMP/app" && cd "$RUNNER_TEMP/app"
+          npm init -y
+          npm install "$RUNNER_TEMP"/*.tgz axios
+      - name: Load every entry point with import and require
+        working-directory: ${{ runner.temp }}/app
+        run: |
+          for entry in "" /setting /enums /interfaces /types; do
+            node --input-type=module -e "await import('ylazzari-correoargentino$entry')"
+            node -e "require('ylazzari-correoargentino$entry')"
+          done
