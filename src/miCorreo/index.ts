@@ -1,6 +1,6 @@
 import axios, { AxiosInstance } from "axios";
-import { URL_PROD, URL_TEST } from "../setting/enviroment";
-import { DeliveredType, Environment, FunctionMethod, ProvinceCode } from "../types/enum";
+import { URL_PROD, URL_TEST } from "../setting/enviroment.js";
+import { DeliveredType, Environment, FunctionMethod, ProvinceCode } from "../types/enum.js";
 import type {
   CorreoArgentinoOptions,
   InitializeMiCorreo,
@@ -16,7 +16,7 @@ import type {
   ResponseUserRegister,
   ShippingImport,
   UserRegister,
-} from "../types/interface";
+} from "../types/interface.js";
 
 /**
  * Wrapper de la API de MiCorreo (Correo Argentino).
