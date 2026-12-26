@@ -1,2 +1,2 @@
-export * from './enum';
-export * from './interface'; 
+export * from './enum.js';
+export * from './interface.js'; 
